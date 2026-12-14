@@ -1177,6 +1177,11 @@ namespace QgsWms
 
     if ( !wmsExtent.isEmpty() )
     {
+      QDomElement restrictExtentElem = doc.createElement( QStringLiteral( "sbRestrictExtent" ) );
+      QDomText restrictExtentText = doc.createTextNode( "true" );
+      restrictExtentElem.appendChild( restrictExtentText );
+      layerParentElem.appendChild( restrictExtentElem );
+
       const QgsCoordinateReferenceSystem wgs84 = QgsCoordinateReferenceSystem::fromOgcWmsCrs( geoEpsgCrsAuthId() );
 
       // Get WMS WGS84 bounding rectangle
